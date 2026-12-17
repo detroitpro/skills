@@ -10,7 +10,7 @@ Cursor, Codex and anything else that reads that format.
 | Skill | What it does |
 |-------|--------------|
 | [`aaa-redesign`](skills/aaa-redesign/SKILL.md) | Redesigns a whole app's UI/UX to a polished, cohesive standard with a bounded process: audit, benchmark (Mobbin), redesign with at most 4 parallel agents and 1 reviewer, one review, one validation. |
-| [`council`](skills/council/SKILL.md) | Reviews work with a council of three flagship models from three providers: independent read-only reviews, scores out of 10, fix and re-review rounds (capped at 3), results in the PR description. Rations a seat on a metered subscription. |
+| [`council`](skills/council/SKILL.md) | Reviews a design, standard or risky change with a council of three flagship models from three providers: independent read-only reviews, the chair verifies and rules, fixes, then a sign-off round (capped at 3); ruling and scores in the PR description. |
 | [`change-metrics`](skills/change-metrics/SKILL.md) | Measures a pull request before anyone reviews it: size, areas, sensitive paths, merge risk and how deep a review each group needs. Built for grouped and stacked pull requests. |
 
 ## Install
@@ -56,18 +56,21 @@ its own knowledge and a manual critique.
 
 ## Using `council`
 
-**Change the seats.** The `Seats` table at the top of the skill says which
-model sits in each seat, which provider reaches it, and how often it runs. The
-defaults are Claude Opus (Claude Code), the GPT flagship (Codex) and Gemini Pro
-(through Cursor). The Gemini seat is marked metered, so it sits in only round 1
-and the sign-off round. Edit the table to match the providers you pay for.
+**Change the seats.** The `Seats` table at the top of the skill says which model sits in each
+seat, which provider reaches it and with what options; the notes under it say who implements
+and which seat stands in when a seat wrote the change. The defaults are Claude Fable (Claude
+Code), GPT Sol (Codex) and Gemini Neon (Antigravity), with Cursor as a metered fallback for
+Gemini. Edit them to match the providers you have.
 
-Say "council" in a message. Name members to override the table for that run:
+Say "council" in a message, or let the agent convene it for a design doc, a coding standard, or a
+change to routing, sign-in, stored data, encryption or the release path. Each round: one brief,
+three independent read-only reviews, the chair verifies every finding against the code, has the
+other seats try to refute a lone finding that changes the decision, fixes what holds up, and runs
+a sign-off round (three rounds at most). The ruling and a score table go in the PR description.
+For designs, each seat writes its own and the user picks the base.
 
-> council: review this PR with Claude Opus, GPT Sol and Grok.
-
-It is written for [T3 Code](https://github.com/pingdotgg/t3code)'s
-`delegate_task`, and falls back to any harness's subagent tools.
+It is written for [T3 Code](https://github.com/pingdotgg/t3code)'s `delegate_task`, and falls
+back to any harness's subagent tools.
 
 ## Using `change-metrics`
 
