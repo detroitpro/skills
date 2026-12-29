@@ -1,6 +1,6 @@
-# heka skills
+# Agent skills
 
-Agent skills from [heka](https://hekafactory.com). Each skill is a folder under
+Agent skills by [Eric Polerecky](https://eric.polerecky.com). Each skill is a folder under
 [`skills/`](skills/) with a `SKILL.md`, in the open
 [Agent Skills](https://agentskills.io) format, so they work in Claude Code,
 Cursor, Codex and anything else that reads that format.
@@ -18,7 +18,7 @@ Cursor, Codex and anything else that reads that format.
 With the [skills CLI](https://skills.sh):
 
 ```bash
-npx skills add heka-vault/skills
+npx skills add detroitpro/skills
 ```
 
 Or copy a skill folder by hand into your agent's skills directory:
@@ -30,7 +30,7 @@ Or copy a skill folder by hand into your agent's skills directory:
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 
 ```bash
-git clone https://github.com/heka-vault/skills.git
+git clone https://github.com/detroitpro/skills.git
 cp -r skills/skills/aaa-redesign ~/.claude/skills/
 ```
 

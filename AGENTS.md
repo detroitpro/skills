@@ -1,4 +1,4 @@
-# heka skills
+# Agent skills
 
 Public repo of agent skills (open Agent Skills format). No code, no build.
 
